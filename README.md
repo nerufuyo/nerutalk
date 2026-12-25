@@ -1,255 +1,38 @@
+<img src=".github/banner.jpg" alt="NeruTalk, a chat app interface in Flutter, as two overlapping speech bubbles" width="100%">
+
 # NeruTalk
 
-A modern, feature-rich chat application built with Flutter and powered by GetX state management. NeruTalk provides real-time messaging, multimedia sharing, voice/video calls, and advanced privacy features.
+The whole interface of a chat app, from onboarding to settings, in five languages and in light and dark. It is a prototype in Flutter: the people, messages and calls are mock data, and what you send stays on your device.
 
-## Features
+## The screens, in the order you meet them
 
-### Core Messaging
-- Real-time messaging with WebSocket integration
-- Rich text formatting and message reactions
-- Media sharing (images, videos, documents, audio)
-- Voice messages and file attachments
-- Message encryption and security
-- Read receipts and typing indicators
+1. **Splash and onboarding.** Three pages, then login.
+2. **Login and register.** Any email address and a password of six characters or more.
+3. **Home.** Four tabs: chats, contacts, calls and settings. The menu in the top corner opens your profile and the full settings.
+4. **Chats.** A list, and a conversation you can type into.
+5. **Calls.** The call history.
+6. **Settings.** Light, dark or system theme, language (English, Indonesian, Chinese, Japanese, Korean), privacy, security and notification preferences.
+7. **Profile and notifications.**
 
-### Communication
-- High-quality voice and video calling
-- Group chats with advanced management
-- Channel broadcasting
-- Screen sharing capabilities
-- Call history and recording
+The video call screen, media gallery, stickers and location sharing are built too. They have a page and a route, and no button that opens them yet.
 
-### User Experience
-- Multi-language support (English, Chinese, Japanese, Korean, Indonesian)
-- Dark and light theme modes
-- Customizable notification preferences
-- Advanced privacy and security settings
-- Profile management and customization
-
-### Technical Features
-- Offline capability with local storage
-- Push notifications
-- Location sharing
-- Contact management
-- Search and filtering
-- Cross-platform compatibility
-
-## Architecture
-
-NeruTalk follows clean architecture principles with clear separation of concerns:
-
-```
-lib/
-├── app/                 # App-level configuration
-├── core/               # Core utilities and services
-│   ├── config/        # App configuration
-│   ├── constants/     # Constants and strings
-│   ├── services/      # Business logic services
-│   ├── theme/         # App theming
-│   └── utils/         # Utility functions
-├── data/              # Data layer
-│   ├── datasources/   # API and local data sources
-│   ├── models/        # Data models
-│   └── repositories/  # Repository implementations
-├── domain/            # Domain layer
-│   ├── entities/      # Business entities
-│   ├── models/        # Domain models
-│   ├── repositories/  # Repository interfaces
-│   └── usecases/      # Business use cases
-└── presentation/      # Presentation layer
-    ├── controllers/   # GetX controllers
-    ├── pages/         # UI screens
-    ├── routes/        # Navigation and routing
-    └── widgets/       # Reusable UI components
-```
-
-## Technology Stack
-
-- **Framework**: Flutter 3.x
-- **State Management**: GetX
-- **Local Storage**: Hive, SQLite, Shared Preferences
-- **Security**: Flutter Secure Storage, Crypto
-- **Networking**: Dio HTTP Client
-- **Real-time**: Socket.IO Client
-- **UI**: Material Design 3, Google Fonts
-- **Internationalization**: Flutter Intl
-- **Media**: Image Picker, File Picker
-- **Platform Services**: Permission Handler, Connectivity Plus
-
-## Getting Started
-
-### Prerequisites
-
-- Flutter SDK (3.8.1 or higher)
-- Dart SDK (3.0 or higher)
-- Android Studio / VS Code
-- iOS development tools (for iOS builds)
-
-### Installation
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/your-org/nerutalk.git
-   cd nerutalk
-   ```
-
-2. Install dependencies:
-   ```bash
-   flutter pub get
-   ```
-
-3. Generate necessary files:
-   ```bash
-   flutter packages pub run build_runner build
-   ```
-
-4. Run the application:
-   ```bash
-   flutter run
-   ```
-
-### Development Setup
-
-1. Configure your development environment:
-   ```bash
-   flutter doctor
-   ```
-
-2. Set up platform-specific configurations:
-   - **Android**: Configure `android/app/build.gradle`
-   - **iOS**: Configure `ios/Runner.xcodeproj`
-
-3. Initialize required services (when implementing):
-   - Firebase for push notifications
-   - Backend API endpoints
-   - Authentication providers
-
-## Configuration
-
-### Environment Setup
-
-Create environment-specific configuration in `lib/core/config/`:
-
-```dart
-class AppConfig {
-  static const String appName = 'NeruTalk';
-  static const String version = '1.0.0';
-  static const String apiBaseUrl = 'https://api.nerutalk.com';
-  // Add your configuration
-}
-```
-
-### Localization
-
-Add new translations in `assets/translations/`:
-- `en.json` - English
-- `cn.json` - Chinese
-- `jp.json` - Japanese
-- `ko.json` - Korean
-- `id.json` - Indonesian
-
-## Testing
-
-Run tests using Flutter's testing framework:
+## Trying it
 
 ```bash
-# Unit tests
-flutter test
-
-# Widget tests
-flutter test test/widget_test.dart
-
-# Integration tests
-flutter test integration_test/
+flutter pub get
+flutter run
 ```
 
-## Building
+If the build complains about assets, `pubspec.yaml` lists `assets/images/` and `assets/icons/`, which are not in the repo. Create them or remove those lines.
 
-### Debug Build
-```bash
-flutter build apk --debug
-flutter build ios --debug
-```
+## The server
 
-### Release Build
-```bash
-flutter build apk --release
-flutter build ios --release
-```
+[nerutalk-backend](https://github.com/nerufuyo/nerutalk-backend) is the API. The app looks for it at `http://localhost:8000/api/v1`, set in `lib/core/constants/app_strings.dart`. Profile, settings and notifications already call it, though the backend has no settings routes. Login, chats and calls are not connected yet.
 
-## API Integration
+## Still to do
 
-NeruTalk is designed to work with a RESTful backend API. Key endpoints include:
+- The contacts tab, the settings tab, and login with Google and Facebook show "coming soon"
+- These buttons have no page yet: new chat, new call, forgot password, and in the settings storage, account, backup, help, feedback and about
+- `test/widget_test.dart` is still the Flutter counter template
 
-- Authentication: `/auth/login`, `/auth/register`
-- Messaging: `/messages`, `/chats`
-- Users: `/users`, `/contacts`
-- Media: `/upload`, `/media`
-- Notifications: `/notifications`
-
-Refer to the API documentation for complete endpoint specifications.
-
-## Contributing
-
-We welcome contributions to NeruTalk. Please follow these guidelines:
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-### Code Standards
-
-- Follow Dart/Flutter style guidelines
-- Write comprehensive tests for new features
-- Update documentation for API changes
-- Use meaningful commit messages
-- Ensure code passes all lint checks
-
-## Security
-
-NeruTalk implements multiple security layers:
-
-- End-to-end message encryption
-- Secure local storage
-- Authentication token management
-- Privacy controls
-- Data protection compliance
-
-Report security vulnerabilities to: security@nerutalk.com
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Support
-
-For support and questions:
-
-- Documentation: [docs.nerutalk.com](https://docs.nerutalk.com)
-- Issues: [GitHub Issues](https://github.com/your-org/nerutalk/issues)
-- Email: support@nerutalk.com
-- Community: [Discord](https://discord.gg/nerutalk)
-
-## Roadmap
-
-- [ ] End-to-end encryption implementation
-- [ ] Voice message transcription
-- [ ] Advanced group management
-- [ ] Message scheduling
-- [ ] Desktop application
-- [ ] Web application
-- [ ] AI-powered features
-- [ ] Enterprise features
-
-## Acknowledgments
-
-- Flutter team for the amazing framework
-- GetX community for state management
-- Contributors and beta testers
-- Open source packages and libraries
-
----
-
-**NeruTalk** - Connecting conversations, enhancing communication.
+This project is licensed under the MIT License.
